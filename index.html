@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAYK | Bespoke Hampers & Handmade Creations</title>
+    <!-- FontAwesome for layout icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --primary-dark: #111111;
+            --secondary-dark: #1a1a1a;
+            --accent-gold: #d4af37;
+            --text-light: #ffffff;
+            --text-muted: #aaaaaa;
+            --spacing-lg: 40px;
+            --spacing-md: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Top Navigation */
+        header {
+            background-color: var(--secondary-dark);
+            padding: 20px var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2a2a2a;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: var(--spacing-md);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Showcase Section */
+        .hero {
+            padding: 80px var(--spacing-lg);
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://picsum.photos') center/cover no-repeat;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto var(--spacing-md) auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(212, 175, 55, 0.2);
+            color: var(--accent-gold);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* Core Features Bar */
+        .features-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            padding: var(--spacing-lg);
+            background-color: var(--secondary-dark);
+            text-align: center;
+        }
+
+        .feature-card i {
+            font-size: 28px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .feature-card h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Product Gallery Catalog */
+        .catalog-section {
+            padding: var(--spacing-lg);
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            margin: 10px auto 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--secondary-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background-color: #222;
+        }
+
+        .product-info {
+            padding: var(--spacing-md);
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 15px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .btn-order {
+            display: inline-block;
+            width: 100%;
+            padding: 10px;
+            background-color: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .btn-order:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        /* Order Consultation Form Section */
+        .booking-section {
+            background-color: var(--secondary-dark);
+            padding: 60px var(--spacing-lg);
+            text-align: center;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-dark);
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent-gold);
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer Info */
+        footer {
+            padding: var(--spacing-md) var(--spacing-lg);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid #2a2a2a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation Bar -->
+    <header>
+        <a href="#" class="logo">RAY<span>K</span></a>
+        <nav>
+            <a href="#catalog">Collection</a>
+            <a href="#book">Custom Order</a>
+        </nav>
+    </header>
+
+    <!-- Brand Hero Showcase Area -->
+    <section class="hero">
+        <span class="badge"><i class="fa-solid fa-location-dot"></i> Coimbatore Since 2024</span>
+        <h2>Handcrafted Luxury Gifting</h2>
+        <p>Bringing your celebration visions to life with artfully designed hampers, botanical arrangements, resin keepsakes, and custom items.</p>
+    </section>
+
+    <!-- Category Highlights Bar -->
+    <section class="features-bar">
+        <div class="feature-card">
+            <i class="fa-solid fa-gift"></i>
+            <h3>Custom Hampers</h3>
+            <p>Tailored curation for any size occasion</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h3>Resin Artistry</h3>
+            <p>Preserving flowers & special memories</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-seedling"></i>
+            <h3>Fresh Bouquets</h3>
+            <p>Premium local floral arrangements</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-fire"></i>
+            <h3>Artisan Candles</h3>
+            <p>Hand-poured signature scents</p>
+        </div>
+    </section>
+
+    <!-- Product Showcase Catalog Section -->
+    <section id="catalog" class="catalog-section">
+        <h2 class="section-title">The Signature Collection</h2>
+        <div class="product-grid">
+            <!-- Product Tile 1 -->
+            <div class="product-card">
+                <img src="https://picsum.photos" alt="Luxury Birthday Hamper Set" class="product-img">
+                <div class="product-info">
+                    <h3>The Birthday Milestone Box</h3>
+                    <p>Premium assorted gift packages equipped with flowers, skincare selections, and customized greetings.</p>
+                    <a href="#book" class="btn-order">Inquire Package</a>
+                </div>
+            </div>
+            <!-- Product Tile 2 -->
+            <div class="product-card">
+                <img src="https://picsum.photos" alt="Botanical Resin Trays" class="product-img">
+                <div class="product-info">
+                    <h3>Custom Floral Resin Preservation</h3>
+                    <p>Turn bridal or celebratory bouquets into permanent heirloom trays, coasters, and custom letters.</p>
+                    <a href="#book" class="btn-order">Inquire Package</a>
+                </div>
+            </div>
+            <!-- Product Tile 3 -->
+            <div class="product-card">
+                <img src="https://picsum.photos" alt="Hot Wheels Celebration Arrangement" class="product-img">
+                <div class="product-info">
+                    <h3>Themed Entertainment Gift Displays</h3>
+                    <p>Bespoke pop-culture display arrangements designed matching specialty collectables and hobby themes.</p>
+                    <a href="#book" class="btn-order">Inquire Package</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Booking/Inquiry Request Section -->
+    <section id="book" class="booking-section">
+        <h2 class="section-title">Book a Consultation</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">Let us help you design the perfect personalized gift. Drop your details below.</p>
+        <div class="form-container">
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Inquiry sent successfully!');">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" required placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                    <label for="service">Select Service Category</label>
+                    <input type="text" id="service" required placeholder="e.g., Return Gifts, Hampers, Resin Art">
+                </div>
+                <div class="form-group">
+                    <label for="message">Design Vision Details</label>
+                    <textarea id="message" rows="4" required placeholder="Describe theme colors, specific items, or event counts..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Design Request</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Global Footer -->
+    <footer>
+        <p>&copy; 2026 RAYK Creations Boutique. Proudly crafting in Coimbatore. Over 1,800+ happy celebrations served.</p>
+    </footer>
+
+</body>
+</html>
